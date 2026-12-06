@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+data/ilerleme.json
+data/ilerleme_raporu.txt
+data/*.bozuk.json
+.DS_Store
+Thumbs.db

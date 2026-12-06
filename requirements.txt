@@ -1,0 +1,3 @@
+# TechLingo harici kütüphane kullanmaz.
+# Yalnızca Python 3.10+ standart kütüphanesi yeterlidir.
+# Kurulum: python main.py
