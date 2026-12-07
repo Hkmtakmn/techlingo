@@ -1,0 +1,125 @@
+{
+  "surum": 1,
+  "dersler": [
+    {
+      "id": "temeller",
+      "ad": "Yapay Zeka Temelleri",
+      "aciklama": "Yapay zeka, makine öğrenmesi ve model kavramları",
+      "kelimeler": [
+        {"en": "artificial intelligence", "tr": "yapay zeka", "ornek": "Artificial intelligence helps people solve problems."},
+        {"en": "machine learning", "tr": "makine öğrenmesi", "ornek": "Machine learning learns patterns from data."},
+        {"en": "model", "tr": "model", "ornek": "The model learns from data."},
+        {"en": "data", "tr": "veri", "ornek": "We collect data for training."},
+        {"en": "algorithm", "tr": "algoritma", "ornek": "An algorithm follows clear steps."},
+        {"en": "training", "tr": "eğitim", "ornek": "Training makes the model better."}
+      ],
+      "sorular": [
+        {"tip": "secim", "metin": "‘Yapay zeka’ ifadesinin İngilizcesi hangisidir?", "cevap": "artificial intelligence", "secenekler": ["artificial intelligence", "machine learning", "algorithm", "training"], "aciklama": "Artificial intelligence = yapay zeka."},
+        {"tip": "secim", "metin": "Hangisi ‘veri’ anlamına gelir?", "cevap": "data", "secenekler": ["model", "data", "training", "algorithm"], "aciklama": "Data = veri."},
+        {"tip": "yazma", "metin": "‘Algoritma’ kelimesinin İngilizcesini yazın.", "cevap": "algorithm", "ipucu": "a _ _ _ _ _ _ _ _", "aciklama": "Algorithm = algoritma."},
+        {"tip": "bosluk", "metin": "The ___ learns from data.  (model / training)", "cevap": "model", "ipucu": "m _ _ _ _", "aciklama": "The model learns from data. = Model veriden öğrenir."},
+        {"tip": "bosluk", "metin": "Machine ___ is a part of artificial intelligence.", "cevap": "learning", "ipucu": "l _ _ _ _ _ _ _", "aciklama": "Machine learning = makine öğrenmesi."}
+      ]
+    },
+    {
+      "id": "veri",
+      "ad": "Veri ve Model",
+      "aciklama": "Veri kümeleri, girdi-çıktı ve doğruluk",
+      "kelimeler": [
+        {"en": "dataset", "tr": "veri kümesi", "ornek": "The dataset has 1000 samples."},
+        {"en": "input", "tr": "girdi", "ornek": "The input goes into the model."},
+        {"en": "output", "tr": "çıktı", "ornek": "The output is a prediction."},
+        {"en": "prediction", "tr": "tahmin", "ornek": "The model makes a prediction."},
+        {"en": "accuracy", "tr": "doğruluk", "ornek": "Accuracy shows how correct the model is."},
+        {"en": "sample", "tr": "örnek", "ornek": "Each sample is one data point."}
+      ],
+      "sorular": [
+        {"tip": "secim", "metin": "‘Veri kümesi’ kelimesinin İngilizcesi hangisidir?", "cevap": "dataset", "secenekler": ["dataset", "sample", "output", "input"], "aciklama": "Dataset = veri kümesi."},
+        {"tip": "secim", "metin": "‘Input’ kelimesinin Türkçe karşılığı hangisidir?", "cevap": "girdi", "secenekler": ["girdi", "çıktı", "tahmin", "doğruluk"], "aciklama": "Input = girdi; output = çıktı."},
+        {"tip": "yazma", "metin": "‘Tahmin’ kelimesinin İngilizcesini yazın.", "cevap": "prediction", "ipucu": "p _ _ _ _ _ _ _ _ _", "aciklama": "Prediction = tahmin."},
+        {"tip": "bosluk", "metin": "The ___ shows how correct the model is.", "cevap": "accuracy", "ipucu": "a _ _ _ _ _ _ _", "aciklama": "Accuracy = doğruluk."},
+        {"tip": "bosluk", "metin": "A small part of the data is a ___.", "cevap": "sample", "ipucu": "s _ _ _ _ _", "aciklama": "Sample = örnek."}
+      ]
+    },
+    {
+      "id": "prompt",
+      "ad": "Prompt ve LLM",
+      "aciklama": "Prompt, bağlam ve büyük dil modelleri",
+      "kelimeler": [
+        {"en": "prompt", "tr": "komut (istem)", "ornek": "Write a clear prompt for the model."},
+        {"en": "response", "tr": "yanıt", "ornek": "The model gives a response."},
+        {"en": "token", "tr": "token", "ornek": "A token is a small piece of text."},
+        {"en": "context", "tr": "bağlam", "ornek": "More context helps the model."},
+        {"en": "instruction", "tr": "talimat", "ornek": "Follow the instruction carefully."},
+        {"en": "hallucination", "tr": "halüsinasyon", "ornek": "A hallucination is a wrong answer."}
+      ],
+      "sorular": [
+        {"tip": "secim", "metin": "‘Komut (istem)’ kelimesinin İngilizcesi hangisidir?", "cevap": "prompt", "secenekler": ["prompt", "response", "token", "context"], "aciklama": "Prompt = modele verilen komut veya istem."},
+        {"tip": "secim", "metin": "‘Bağlam’ kelimesinin İngilizcesi hangisidir?", "cevap": "context", "secenekler": ["token", "prompt", "context", "response"], "aciklama": "Context = bağlam."},
+        {"tip": "yazma", "metin": "‘Yanıt’ kelimesinin İngilizcesini yazın.", "cevap": "response", "ipucu": "r _ _ _ _ _ _ _", "aciklama": "Response = yanıt."},
+        {"tip": "bosluk", "metin": "A ___ is a small piece of text for the model.", "cevap": "token", "ipucu": "t _ _ _ _", "aciklama": "Token, modelin işlediği küçük metin parçasıdır."},
+        {"tip": "bosluk", "metin": "The model invented a wrong fact. This is a ___.", "cevap": "hallucination", "ipucu": "h _ _ _ _ _ _ _ _ _ _ _ _", "aciklama": "Hallucination = modelin yanlış bilgi uydurması."}
+      ]
+    },
+    {
+      "id": "ajanlar",
+      "ad": "Ajanlar ve Otomasyon",
+      "aciklama": "Ajanlar, iş akışları ve otomasyon",
+      "kelimeler": [
+        {"en": "agent", "tr": "ajan", "ornek": "The agent completes tasks for the user."},
+        {"en": "workflow", "tr": "iş akışı", "ornek": "Our workflow has three steps."},
+        {"en": "automation", "tr": "otomasyon", "ornek": "Automation saves time."},
+        {"en": "API", "tr": "uygulama programlama arayüzü", "ornek": "The API connects two systems."},
+        {"en": "integration", "tr": "entegrasyon", "ornek": "Integration joins two tools."},
+        {"en": "task", "tr": "görev", "ornek": "The agent finishes the task."}
+      ],
+      "sorular": [
+        {"tip": "secim", "metin": "‘İş akışı’ kelimesinin İngilizcesi hangisidir?", "cevap": "workflow", "secenekler": ["workflow", "agent", "task", "API"], "aciklama": "Workflow = iş akışı."},
+        {"tip": "secim", "metin": "‘Task’ kelimesinin Türkçe karşılığı hangisidir?", "cevap": "görev", "secenekler": ["ajan", "görev", "otomasyon", "entegrasyon"], "aciklama": "Task = görev."},
+        {"tip": "yazma", "metin": "‘Otomasyon’ kelimesinin İngilizcesini yazın.", "cevap": "automation", "ipucu": "a _ _ _ _ _ _ _ _ _", "aciklama": "Automation = otomasyon."},
+        {"tip": "bosluk", "metin": "An ___ can use tools and complete tasks.", "cevap": "agent", "ipucu": "a _ _ _ _", "aciklama": "Agent = ajan."},
+        {"tip": "bosluk", "metin": "We connect two systems with an ___.", "cevap": "API", "ipucu": "A _ _", "aciklama": "API = uygulama programlama arayüzü."}
+      ]
+    },
+    {
+      "id": "etiketleme",
+      "ad": "Veri Etiketleme",
+      "aciklama": "Etiketleme, sınıf ve kalite kontrolü",
+      "kelimeler": [
+        {"en": "label", "tr": "etiket", "ornek": "Add a label to each image."},
+        {"en": "annotation", "tr": "etiketleme", "ornek": "Annotation marks important parts of data."},
+        {"en": "class", "tr": "sınıf", "ornek": "Each class has a different color."},
+        {"en": "guideline", "tr": "kılavuz", "ornek": "Follow the labeling guideline."},
+        {"en": "quality control", "tr": "kalite kontrolü", "ornek": "Quality control finds wrong labels."},
+        {"en": "review", "tr": "gözden geçirme", "ornek": "A reviewer checks the labels."}
+      ],
+      "sorular": [
+        {"tip": "secim", "metin": "‘Etiket’ kelimesinin İngilizcesi hangisidir?", "cevap": "label", "secenekler": ["label", "review", "class", "guideline"], "aciklama": "Label = etiket."},
+        {"tip": "secim", "metin": "‘Kılavuz’ kelimesinin İngilizcesi hangisidir?", "cevap": "guideline", "secenekler": ["guideline", "label", "annotation", "class"], "aciklama": "Guideline = kılavuz."},
+        {"tip": "yazma", "metin": "‘Sınıf’ (veri sınıfı) kelimesinin İngilizcesini yazın.", "cevap": "class", "ipucu": "c _ _ _ _", "aciklama": "Class = sınıf."},
+        {"tip": "bosluk", "metin": "Quality ___ finds wrong labels.", "cevap": "control", "ipucu": "c _ _ _ _ _ _", "aciklama": "Quality control = kalite kontrolü."},
+        {"tip": "bosluk", "metin": "A reviewer checks the labels during ___.", "cevap": "review", "ipucu": "r _ _ _ _ _", "aciklama": "Review = gözden geçirme."}
+      ]
+    },
+    {
+      "id": "guvenlik",
+      "ad": "Güvenlik ve Etik",
+      "aciklama": "Gizlilik, önyargı ve sorumlu yapay zeka",
+      "kelimeler": [
+        {"en": "privacy", "tr": "gizlilik", "ornek": "Privacy protects personal data."},
+        {"en": "bias", "tr": "önyargı", "ornek": "Bias can make the model unfair."},
+        {"en": "security", "tr": "güvenlik", "ornek": "Security keeps the system safe."},
+        {"en": "copyright", "tr": "telif hakkı", "ornek": "Do not use data without copyright permission."},
+        {"en": "responsible AI", "tr": "sorumlu yapay zeka", "ornek": "Responsible AI protects people."},
+        {"en": "human oversight", "tr": "insan denetimi", "ornek": "Human oversight is important for safety."}
+      ],
+      "sorular": [
+        {"tip": "secim", "metin": "‘Gizlilik’ kelimesinin İngilizcesi hangisidir?", "cevap": "privacy", "secenekler": ["privacy", "security", "bias", "copyright"], "aciklama": "Privacy = gizlilik."},
+        {"tip": "secim", "metin": "‘Önyargı’ kelimesinin İngilizcesi hangisidir?", "cevap": "bias", "secenekler": ["bias", "privacy", "review", "class"], "aciklama": "Bias = önyargı."},
+        {"tip": "yazma", "metin": "‘Güvenlik’ kelimesinin İngilizcesini yazın.", "cevap": "security", "ipucu": "s _ _ _ _ _ _ _", "aciklama": "Security = güvenlik."},
+        {"tip": "bosluk", "metin": "___ can make the model unfair.", "cevap": "bias", "ipucu": "b _ _ _", "aciklama": "Bias = önyargı."},
+        {"tip": "bosluk", "metin": "Human ___ is important for safety.", "cevap": "oversight", "ipucu": "o _ _ _ _ _ _ _ _", "aciklama": "Human oversight = insan denetimi."}
+      ]
+    }
+  ]
+}
