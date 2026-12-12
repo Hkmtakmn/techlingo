@@ -2,6 +2,8 @@
 
 Bu rehber, TechLingo projesini herkese açık (public) bir GitHub deposuna yüklemek için gereken adımları en baştan anlatır. Git bu bilgisayarda kurulu (`C:\Program Files\Git\cmd\git.exe`); GitHub Desktop da yüklüdür.
 
+> **Mevcut durum:** Depo oluşturuldu ve yayınlandı: <https://github.com/Hkmtakmn/techlingo>. Aşağıdaki adımlar, projeyi başka bir bilgisayarda yeniden yayınlamak veya depoyu sıfırdan kurmak isteyenler içindir.
+
 > **Önemli:** Depo **public** olmalıdır. Öğretmen `https://github.com/Hkmtakmn/techlingo` adresini görebilmelidir.
 
 ---
