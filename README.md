@@ -91,9 +91,7 @@ Tek kişilik proje:
 
 | Üye | Sorumlu olduğu bölüm | Kullandığı teknoloji ve yapılar |
 | --- | --- | --- |
-| Öğrenci (tek kişi) | Tüm modüller: `main.py`, `src/*.py`, `data/dersler.json`, dokümantasyon | Python 3.15, `dataclass`, `json`, `pathlib`, `datetime`, `random`, Git/GitHub |
-
-> Raporda kendi ad-soyad ve öğrenci numaranızı kullanın.
+| Hikmet AKMAN (tek kişi) | Tüm modüller: `main.py`, `src/*.py`, `data/dersler.json`, dokümantasyon | Python 3.15, `dataclass`, `json`, `pathlib`, `datetime`, `random`, Git/GitHub |
 
 ## Yapay Zekâ Araçlarının Kullanımı
 
@@ -103,7 +101,7 @@ Yönerge gereği açıklama: Projenin taslağı ve kodun düzenlenmesinde **Open
 
 Depo bağlantısı: `https://github.com/Hkmtakmn/techlingo`
 
-> Yayınlamadan sonra bu satırı gerçek bağlantıyla değiştirin. Ayrıntılı adımlar `docs/GITHUB_KURULUM.md` dosyasındadır.
+Ayrıntılı yükleme adımları `docs/GITHUB_KURULUM.md` dosyasındadır.
 
 ## Lisans
 
