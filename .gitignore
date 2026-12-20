@@ -6,3 +6,8 @@ data/ilerleme_raporu.txt
 data/*.bozuk.json
 .DS_Store
 Thumbs.db
+
+# Yerel baslatici ve masaustu kisayolu varliklari (repoya gitmesin)
+TechLingo.bat
+TechLingo.ico
+

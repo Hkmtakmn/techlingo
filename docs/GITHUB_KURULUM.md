@@ -14,7 +14,7 @@ Bu rehber, TechLingo projesini herkese açık (public) bir GitHub deposuna yükl
 2. Sağ üstteki **+** → **New repository**.
 3. Ayarlar:
    - **Repository name:** `techlingo`
-   - **Description:** `Yapay zeka operatörlüğü için Python konsol uygulaması`
+   - **Description:** `Yapay zeka operatörlüğü için Tkinter masaüstü uygulaması`
    - **Public** seçili olsun.
    - **Add a README file**, **.gitignore**, **license** kutularını **işaretleme** (dosyalar projede hazır).
 4. **Create repository** düğmesine bas. Açılan sayfadaki HTTPS adresini kopyala:
@@ -82,15 +82,16 @@ Tek seferde “hepsini yükle” yerine dosyaları mantıklı gruplara ayır. A�
 | 2 | `Veri modelleri oluşturuldu` | `src/__init__.py`, `src/modeller.py` |
 | 3 | `Ders içeriği ve JSON okuma eklendi` | `data/dersler.json`, `src/icerik.py` |
 | 4 | `İlerleme kaydı ve rapor yazma eklendi` | `src/kayit.py` |
-| 5 | `Konsol arayüzü ve doğrulama eklendi` | `src/arayuz.py` |
+| 5 | `Tkinter arayüzü ve doğrulama eklendi` | `src/arayuz.py` |
 | 6 | `Ders motoru ve puanlama eklendi` | `src/motor.py` |
-| 7 | `Ana program ve menü döngüsü tamamlandı` | `main.py` |
+| 7 | `Ana program ve pencere başlatma tamamlandı` | `main.py` |
 | 8 | `Proje raporu yazıldı` | `docs/RAPOR.md` |
 | 9 | `Sunum metni ve diyagram kaynakları eklendi` | `docs/SUNUM.md`, `docs/akis_diyagrami.md`, `docs/uml.md` |
 | 10 | `Akış ve UML diyagramları eklendi` | `docs/ekranlar/akis_diyagrami.png`, `docs/ekranlar/uml.png` |
 | 11 | `Ekran görüntüleri eklendi` | `docs/ekranlar/*.png` |
 | 12 | `PDF rapor ve PPTX sunum eklendi` | `docs/TechLingo_Rapor.pdf`, `docs/TechLingo_Sunum.pptx` |
 | 13 | `GitHub kurulum rehberi eklendi` | `docs/GITHUB_KURULUM.md` |
+| 14 | `Arayüz Tkinter ile masaüstü uygulamasına dönüştürüldü` | `main.py`, `src/arayuz.py`, `src/motor.py`, `docs/` |
 
 Örnek (ilk üç commit):
 
@@ -167,7 +168,7 @@ GitHub Desktop kullanıyorsan aynı işlem **Commit to main → Push origin** il
 
 ## 8. Teslimden Önce
 
-1. Uygulamayı temiz bir klasörde çalıştır: `python main.py`
+1. Uygulamayı temiz bir klasörde çalıştır: `python main.py` (Tkinter penceresi açılmalı).
 2. `docs/TechLingo_Rapor.pdf` dosyasını yazdır (en fazla 5 sayfa).
 3. `docs/TechLingo_Sunum.pptx` dosyasını aç, 11 slaytı ve konuşmacı notlarını kontrol et.
 4. GitHub bağlantısını raporun kapak sayfasına ve sunumun son slaytına yaz.

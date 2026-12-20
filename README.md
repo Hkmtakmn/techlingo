@@ -2,7 +2,7 @@
 
 **Yapay Zekâ Operatörlüğü için Teknik İngilizce Öğrenme Uygulaması**
 
-TechLingo, yapay zekâ operatörlüğü programında okuyan öğrencilerin mesleklerinde karşılaştıkları İngilizce terimleri (veri, model, prompt, ajan, etiketleme, gizlilik vb.) günlük kısa derslerle öğrenmesini sağlayan **Python konsol uygulamasıdır**. Genel amaçlı İngilizce uygulamalarının aksine tamamen öğrencinin meslek alanına odaklanır.
+TechLingo, yapay zekâ operatörlüğü programında okuyan öğrencilerin mesleklerinde karşılaştıkları İngilizce terimleri (veri, model, prompt, ajan, etiketleme, gizlilik vb.) günlük kısa derslerle öğrenmesini sağlayan **Tkinter tabanlı masaüstü uygulamasıdır**. Genel amaçlı İngilizce uygulamalarının aksine tamamen öğrencinin meslek alanına odaklanır.
 
 ## Problem
 
@@ -10,51 +10,55 @@ Yapay zekâ operatörü adayları; veri etiketleme kılavuzlarını, model kartl
 
 ## Özellikler
 
-- **6 ders / 30 soru / 36 terim:** Yapay zekâ temelleri, veri ve model, prompt ve LLM, ajanlar, veri etiketleme, güvenlik ve etik.
-- **5 soru tipi:** Çoktan seçmeli, yazma, boşluk doldurma, Türkçe→İngilizce ve İngilizce→Türkçe.
+- **6 ders / 30 soru / 36 terim:** Yapay Zeka Temelleri, Veri ve Model, Prompt ve LLM, Ajanlar ve Otomasyon, Veri Etiketleme, Güvenlik ve Etik.
+- **3 soru tipi:** Çoktan seçmeli (EN→TR ve TR→EN), boşluk doldurma ve yazma.
 - **Oyunlaştırma:** XP, seviye, günlük seri ve 3 yıldızlı ders değerlendirmesi.
-- **Ders kilidi:** Önceki ders tamamlanmadan sonraki ders açılmaz.
-- **Sözlük:** İngilizce veya Türkçe arama; öğrenilen terimler ✓ ile işaretlenir.
-- **İstatistikler:** Doğruluk, XP, seviye, ders ve terim ilerlemesi.
-- **Kalıcı kayıt:** İlerleme `data/ilerleme.json` dosyasında saklanır.
-- **Rapor:** `data/ilerleme_raporu.txt` dosyasına okunabilir özet yazılır.
-- **Hata toleransı:** Geçersiz menü girişleri, boş cevaplar ve bozuk JSON dosyası programı çökertmez.
-- **Renkli konsol:** Windows Terminal / VS Code terminalinde renkli geri bildirim.
+- **Ders kilidi:** Önceki ders tamamlanmadan sonraki ders kartı kilitli kalır.
+- **Beyaz temalı masaüstü arayüzü:** Tkinter ile tek pencerede üst gezinme çubuğu (Dersler, Sözlük, İstatistikler), profil özeti ve Çıkış.
+- **Sözlük:** İngilizce veya Türkçe yazarken anlık arama; öğrenilen terimler ✓ ile işaretlenir.
+- **İstatistikler:** Doğruluk, XP, seviye, ders ve terim ilerlemesi; Rapor Oluştur ve İlerlemeyi Sıfırla düğmeleri.
+- **Kalıcı kayıt:** İlerleme `data/ilerleme.json` dosyasında saklanır; çıkışta otomatik kaydedilir.
+- **Rapor:** `data/ilerleme_raporu.txt` dosyasına okunabilir özet yazılır; sıfırlama onay ister.
+- **Hata toleransı:** Boş cevaplar yok sayılır, bozuk JSON dosyası yedeklenip program çökertilmez.
 
 ## Ekran Görüntüleri
 
-| Ana menü | Ders ekranı |
+| Dersler | Ders sorusu |
 | --- | --- |
-| ![Ana menü](docs/ekranlar/ana_menu.png) | ![Ders](docs/ekranlar/ders.png) |
+| ![Dersler](docs/ekranlar/ana_menu.png) | ![Soru](docs/ekranlar/soru.png) |
 
-| Sonuç | İstatistikler |
+| Sonuç | Sözlük |
 | --- | --- |
-| ![Sonuç](docs/ekranlar/sonuc.png) | ![İstatistikler](docs/ekranlar/istatistik.png) |
+| ![Sonuç](docs/ekranlar/sonuc.png) | ![Sözlük](docs/ekranlar/sozluk.png) |
+
+| İstatistikler | İlk açılış |
+| --- | --- |
+| ![İstatistikler](docs/ekranlar/istatistik.png) | ![Karşılama](docs/ekranlar/giris.png) |
 
 ## Kurulum ve Çalıştırma
 
-**Gereksinim:** Python 3.10 veya üzeri (geliştirme: Python 3.15). Harici kütüphane gerekmez.
+**Gereksinim:** Python 3.10 veya üzeri (geliştirme: Python 3.15). Harici kütüphane gerekmez; `tkinter` Python ile birlikte gelir.
 
 ```bash
 cd techlingo
 python main.py
 ```
 
-İlk çalıştırmada adınız sorulur. Menüden `1` ile derslere, `2` ile sözlüğe, `3` ile istatistiklere ulaşabilirsiniz. Çıkmak için `0` yazın.
+İlk çalıştırmada adınızı yazıp **Başla** düğmesine basın (veya Enter). Üst çubuktan **Dersler**, **Sözlük** ve **İstatistikler** ekranları arasında geçebilirsiniz. Rapor ve sıfırlama düğmeleri İstatistikler ekranındadır; çıkmak için **Çıkış** düğmesini kullanın.
 
-> Windows'ta Türkçe karakterler bozuk görünürse: `chcp 65001` komutunu çalıştırın veya Windows Terminal kullanın.
+> Windows'ta `python` yerine `py` kullanabilirsiniz. Rapor ve sıfırlama onayı için Windows'un kendi bilgi pencereleri açılır.
 
 ## Proje Yapısı
 
 ```text
 techlingo/
-├── main.py              # Başlangıç noktası ve ana menü döngüsü
+├── main.py              # Başlangıç noktası: veriyi yükler, arayüzü başlatır
 ├── src/
 │   ├── modeller.py      # Kelime, Soru, Ders, Kullanici sınıfları
 │   ├── icerik.py        # JSON ders içeriğini okuma ve sözlük araması
 │   ├── kayit.py         # İlerleme kaydı, rapor ve sıfırlama
-│   ├── arayuz.py        # Menüler, sorular, renkler ve ekranlar
-│   └── motor.py         # Ders oturumu ve puanlama
+│   ├── arayuz.py        # Tkinter ekranları, üst çubuk ve düğmeler
+│   └── motor.py         # Oturum sınıfı: soru sırası ve puanlama
 ├── data/
 │   └── dersler.json     # 6 ders, 30 soru, 36 terim (veri dosyası)
 ├── docs/
@@ -62,9 +66,10 @@ techlingo/
 │   ├── SUNUM.md         # 11 slaytlık sunum metni
 │   ├── akis_diyagrami.md
 │   ├── uml.md
-│   ├── ekranlar/        # Ekran görüntüleri
+│   ├── ekranlar/        # Ekran görüntüleri ve diyagramlar
 │   ├── TechLingo_Rapor.pdf
-│   └── TechLingo_Sunum.pptx
+│   ├── TechLingo_Sunum.pptx
+│   └── TechLingo_Sunum.pdf
 ├── requirements.txt
 ├── .gitignore
 └── README.md
@@ -74,16 +79,16 @@ techlingo/
 
 | Modül | Sorumluluk | Kullanılan yapılar |
 | --- | --- | --- |
-| `main.py` | Programı başlatma, menü döngüsü, profil ve sıfırlama akışı | fonksiyon, `while`, `if/elif`, modül import |
+| `main.py` | Veriyi yükleyip arayüzü başlatma | fonksiyon, modül import, `if __name__` |
 | `src/modeller.py` | Veri modelleri ve iş kuralları | `dataclass`, sınıf, metot, `set`, `dict`, `datetime` |
 | `src/icerik.py` | Dersleri JSON'dan okuma, sözlük araması | `json`, `pathlib`, liste üreteci, `try/except` |
 | `src/kayit.py` | İlerleme kaydı, rapor dosyası, sıfırlama | dosya okuma/yazma, `json`, `pathlib`, `try/except` |
-| `src/arayuz.py` | Menüler, soru ekranları, renkler, doğrulama | fonksiyonlar, `input`, döngü, ANSI renkleri |
-| `src/motor.py` | Ders oturumu, cevap kontrolü, XP hesabı | `random.shuffle`, döngü, koşul, modül kullanımı |
+| `src/arayuz.py` | Tkinter ekranları, gezinme çubuğu, düğmeler, geri bildirim | sınıf, kalıtım, iç içe fonksiyon, olay bağlama, `try/except` |
+| `src/motor.py` | Ders oturumu, karıştırma, cevap kontrolü, XP hesabı | `Oturum` sınıfı, `random.sample`, `random.shuffle`, döngü, koşul |
 
 ## Kod Satırı
 
-Yönergeye göre veri dosyaları (`.json`, `.txt`) ve README satır sınırına dahil değildir. Uygulamanın **Python kaynak kodu 473 satırdır** (yorumlar dahil, boş satırlar dahil) ve 500 satırlık öz sınırın altındadır.
+Yönergeye göre veri dosyaları (`.json`, `.txt`) ve README satır sınırına dahil değildir. Uygulamanın **Python kaynak kodu 486 satırdır** (yorumlar dahil, boş satırlar dahil) ve 500 satırlık öz sınırın altındadır.
 
 ## Ekip ve Görev Dağılımı
 
@@ -91,11 +96,11 @@ Tek kişilik proje:
 
 | Üye | Sorumlu olduğu bölüm | Kullandığı teknoloji ve yapılar |
 | --- | --- | --- |
-| Hikmet AKMAN (tek kişi) | Tüm modüller: `main.py`, `src/*.py`, `data/dersler.json`, dokümantasyon | Python 3.15, `dataclass`, `json`, `pathlib`, `datetime`, `random`, Git/GitHub |
+| Hikmet AKMAN (tek kişi) | Tüm modüller: `main.py`, `src/*.py`, `data/dersler.json`, dokümantasyon | Python 3.15, `tkinter`, `dataclass`, `json`, `pathlib`, `datetime`, `random`, Git/GitHub |
 
 ## Yapay Zekâ Araçlarının Kullanımı
 
-Yönerge gereği açıklama: Projenin taslağı ve kodun düzenlenmesinde **OpenCode (DeepSeek V4.1 Flash)** yardımcı araç olarak kullanılmıştır. Kullanılan her satır açıklanabilir durumdadır; kod; veri modelleri, JSON okuma, dosya kaydı, arayüz ve ders motoru olarak ayrı ayrı incelenmiştir. Nihai kod ve rapor öğrenci tarafından gözden geçirilmelidir.
+Yönerge gereği açıklama: Projenin taslağı, konsol sürümünün grafik arayüze dönüştürülmesi ve kodun düzenlenmesinde **OpenCode (DeepSeek V4.1 Flash)** yardımcı araç olarak kullanılmıştır. Kullanılan her satır açıklanabilir durumdadır; kod; veri modelleri, JSON okuma, dosya kaydı, arayüz ve ders motoru olarak ayrı ayrı incelenmiştir. Nihai kod ve rapor öğrenci tarafından gözden geçirilmelidir.
 
 ## GitHub
 

@@ -5,7 +5,6 @@ from datetime import date
 @dataclass
 class Kelime:
     """İngilizce terimi, Türkçe karşılığını ve örnek cümlesini tutar."""
-
     en: str
     tr: str
     ornek: str = ""
@@ -13,7 +12,6 @@ class Kelime:
 @dataclass
 class Soru:
     """Bir soruyu, seçeneklerini ve cevap kontrolünü temsil eder."""
-
     tip: str
     metin: str
     cevap: str
@@ -28,7 +26,6 @@ class Soru:
 @dataclass
 class Ders:
     """Bir üniteyi kelimeleri ve sorularıyla birlikte tutar."""
-
     id: str
     ad: str
     aciklama: str
@@ -38,7 +35,6 @@ class Ders:
 @dataclass
 class Kullanici:
     """Öğrencinin ilerlemesini ve oyunlaştırma verilerini tutar."""
-
     ad: str = "Öğrenci"
     xp: int = 0
     seri: int = 0
@@ -74,11 +70,8 @@ class Kullanici:
         oran = round(100 * dogru / toplam) if toplam else 0
         yildiz = 3 if oran == 100 else 2 if oran >= 70 else 1
         eski = self.tamamlanan.get(ders.id, {})
-        self.tamamlanan[ders.id] = {
-            "yildiz": max(yildiz, int(eski.get("yildiz", 0))),
-            "oran": max(oran, int(eski.get("oran", 0))),
-            "deneme": int(eski.get("deneme", 0)) + 1,
-        }
+        self.tamamlanan[ders.id] = {"yildiz": max(yildiz, int(eski.get("yildiz", 0))), "oran": max(oran, int(eski.get("oran", 0))),
+                                    "deneme": int(eski.get("deneme", 0)) + 1}
         self.ogrenilen.update(k.en for k in ders.kelimeler)
         self.dogru += dogru
         self.toplam += toplam
@@ -92,6 +85,5 @@ class Kullanici:
         veri = {k: v for k, v in veri.items() if k in alanlar}
         veri["ogrenilen"] = set(veri.get("ogrenilen", []))
         for sonuc in veri.get("tamamlanan", {}).values():
-            for alan in ("yildiz", "oran", "deneme"):
-                sonuc[alan] = int(sonuc.get(alan, 0))
+            for alan in ("yildiz", "oran", "deneme"): sonuc[alan] = int(sonuc.get(alan, 0))
         return cls(**veri)

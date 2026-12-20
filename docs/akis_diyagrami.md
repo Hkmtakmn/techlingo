@@ -3,33 +3,31 @@
 ```mermaid
 flowchart TD
     A([Başla]) --> B[Dersleri JSON'dan yükle]
-    B --> C{İlerleme dosyası var mı?}
-    C -- Hayır --> D[Ad sor / yeni kullanıcı]
+    B --> C{Kayıtlı ilerleme var mı?}
+    C -- Hayır --> D[Karşılama ekranı: ad gir]
     C -- Evet --> E[İlerlemeyi yükle]
-    D --> F[Ana menü]
+    D --> F[Tkinter penceresi: Dersler]
     E --> F
-    F --> G{Giriş 0-5}
-    G -- 0 --> H([Bitir])
-    G -- 1 --> I[Ders seç / kilidi kontrol et]
-    I --> J[Soruları karıştır]
-    J --> K[Soru sor]
-    K --> L{Cevap doğru mu?}
-    L -- Evet --> M[+10 XP / doğru geri bildirim]
-    L -- Hayır --> N[Doğru cevabı göster]
-    M --> O{Soru kaldı mı?}
-    N --> O
-    O -- Evet --> K
-    O -- Hayır --> P[Yıldız, bonus ve seriyi hesapla]
-    P --> Q[İlerlemeyi kaydet]
+    F --> G{Üst çubuktan seçim}
+    G -- Dersler --> H{Ders açık mı?}
+    H -- Hayır --> F
+    H -- Evet --> I[Oturum başlat: soruları karıştır]
+    I --> J[Soru ekranı: soru + seçenek/giriş]
+    J --> K{Cevap doğru mu?}
+    K -- Evet --> L[+10 XP / yeşil geri bildirim]
+    K -- Hayır --> M[Kırmızı geri bildirim + doğru cevap]
+    L --> N{Soru kaldı mı?}
+    M --> N
+    N -- Evet --> J
+    N -- Hayır --> O[Yıldız, bonus ve seriyi hesapla]
+    O --> P[İlerlemeyi kaydet]
+    P --> Q[Sonuç ekranı]
     Q --> F
-    G -- 2 --> R[Sözlük araması]
-    G -- 3 --> S[İstatistikler]
-    G -- 4 --> T[Metin raporu yaz]
-    G -- 5 --> U[Onayla ve sıfırla]
-    R --> F
-    S --> F
-    T --> F
-    U --> F
+    G -- Sözlük --> R[Canlı arama<br/>TR/EN]
+    G -- İstatistikler --> S[Özet + Rapor / Sıfırla]
+    G -- Çıkış --> T([Bitir])
+    R --> G
+    S --> G
 ```
 
 > GitHub, Mermaid kodunu otomatik olarak çizer. PDF için `docs/ekranlar/akis_diyagrami.png` kullanılır.

@@ -12,17 +12,10 @@ def dersleri_yukle() -> list[Ders]:
         with DERS_DOSYASI.open(encoding="utf-8") as dosya:
             veri = json.load(dosya)
         return [
-            Ders(
-                d["id"], d["ad"], d["aciklama"],
-                [Kelime(k["en"], k["tr"], k.get("ornek", "")) for k in d["kelimeler"]],
-                [
-                    Soru(
-                        s["tip"], s["metin"], s["cevap"], s.get("secenekler", []),
-                        s.get("aciklama", ""), s.get("ipucu", ""),
-                    )
-                    for s in d["sorular"]
-                ],
-            )
+            Ders(d["id"], d["ad"], d["aciklama"],
+                 [Kelime(k["en"], k["tr"], k.get("ornek", "")) for k in d["kelimeler"]],
+                 [Soru(s["tip"], s["metin"], s["cevap"], s.get("secenekler", []), s.get("aciklama", ""),
+                       s.get("ipucu", "")) for s in d["sorular"]])
             for d in veri["dersler"]
         ]
     except (OSError, ValueError, KeyError, TypeError) as hata:

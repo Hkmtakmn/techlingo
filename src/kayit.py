@@ -27,10 +27,7 @@ def kullanici_kaydet(kullanici: Kullanici) -> bool:
     """Kullanıcı verisini data/ilerleme.json dosyasına yazar."""
     try:
         VERI_KLASORU.mkdir(parents=True, exist_ok=True)
-        ILERLEME_DOSYASI.write_text(
-            json.dumps(asdict(kullanici), ensure_ascii=False, indent=2, default=list),
-            encoding="utf-8",
-        )
+        ILERLEME_DOSYASI.write_text(json.dumps(asdict(kullanici), ensure_ascii=False, indent=2, default=list), encoding="utf-8")
         return True
     except OSError as hata:
         print(f"Hata: İlerleme kaydedilemedi ({hata}).")
@@ -41,14 +38,9 @@ def rapor_yaz(kullanici: Kullanici, dersler: list[Ders]) -> Path | None:
     try:
         VERI_KLASORU.mkdir(parents=True, exist_ok=True)
         satirlar = [
-            "TECHLINGO İLERLEME RAPORU", "=" * 40,
-            f"Öğrenci : {kullanici.ad}",
-            f"Tarih   : {datetime.now():%d.%m.%Y %H:%M}",
-            f"XP      : {kullanici.xp}",
-            f"Seviye  : {kullanici.seviye()}",
-            f"Seri    : {kullanici.seri} gün",
-            f"Doğruluk: {kullanici.dogru}/{kullanici.toplam}",
-            "", "DERSLER",
+            "TECHLINGO İLERLEME RAPORU", "=" * 40, f"Öğrenci : {kullanici.ad}", f"Tarih   : {datetime.now():%d.%m.%Y %H:%M}",
+            f"XP      : {kullanici.xp}", f"Seviye  : {kullanici.seviye()}", f"Seri    : {kullanici.seri} gün",
+            f"Doğruluk: {kullanici.dogru}/{kullanici.toplam}", "", "DERSLER",
         ]
         for ders in dersler:
             sonuc = kullanici.tamamlanan.get(ders.id) or {}
