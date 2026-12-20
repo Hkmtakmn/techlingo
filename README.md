@@ -83,12 +83,12 @@ techlingo/
 | `src/modeller.py` | Veri modelleri ve iş kuralları | `dataclass`, sınıf, metot, `set`, `dict`, `datetime` |
 | `src/icerik.py` | Dersleri JSON'dan okuma, sözlük araması | `json`, `pathlib`, liste üreteci, `try/except` |
 | `src/kayit.py` | İlerleme kaydı, rapor dosyası, sıfırlama | dosya okuma/yazma, `json`, `pathlib`, `try/except` |
-| `src/arayuz.py` | Tkinter ekranları, gezinme çubuğu, düğmeler, geri bildirim | sınıf, kalıtım, iç içe fonksiyon, olay bağlama, `try/except` |
+| `src/arayuz.py` | Tkinter ekranları, gezinme çubuğu, düğmeler, geri bildirim | sınıf, kalıtım, iç içe fonksiyon, olay bağlama, `messagebox` |
 | `src/motor.py` | Ders oturumu, karıştırma, cevap kontrolü, XP hesabı | `Oturum` sınıfı, `random.sample`, `random.shuffle`, döngü, koşul |
 
 ## Kod Satırı
 
-Yönergeye göre veri dosyaları (`.json`, `.txt`) ve README satır sınırına dahil değildir. Uygulamanın **Python kaynak kodu 486 satırdır** (yorumlar dahil, boş satırlar dahil) ve 500 satırlık öz sınırın altındadır.
+Yönergeye göre veri dosyaları (`.json`, `.txt`) ve README satır sınırına dahil değildir. Uygulamanın **Python kaynak kodu 952 satırdır** (7 dosya; yorumlar ve boş satırlar dahil) ve yönergenin **1000 satır** sınırının altındadır. Kod PEP 8 biçimine uygundur; `pycodestyle main.py src` sıfır uyarı verir.
 
 ## Ekip ve Görev Dağılımı
 
@@ -104,9 +104,7 @@ Yönerge gereği açıklama: Projenin taslağı, konsol sürümünün grafik ara
 
 ## GitHub
 
-Depo bağlantısı: `https://github.com/Hkmtakmn/techlingo`
-
-Ayrıntılı yükleme adımları `docs/GITHUB_KURULUM.md` dosyasındadır.
+Depo: `https://github.com/Hkmtakmn/techlingo` — klonlamak için `git clone https://github.com/Hkmtakmn/techlingo.git`
 
 ## Lisans
 

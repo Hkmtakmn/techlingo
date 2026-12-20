@@ -106,14 +106,21 @@ Akış diyagramını göster: `docs/ekranlar/akis_diyagrami.png`.
 
 ```python
 def kontrol(self, girdi: str) -> bool:
-    return " ".join(girdi.lower().split()) == " ".join(self.cevap.lower().split())
+    duzenli_girdi = " ".join(girdi.lower().split())
+    duzenli_cevap = " ".join(self.cevap.lower().split())
+    return duzenli_girdi == duzenli_cevap
 ```
 
 **Ders sonucu ve yıldız:**
 
 ```python
 oran = round(100 * dogru / toplam) if toplam else 0
-yildiz = 3 if oran == 100 else 2 if oran >= 70 else 1
+if oran == 100:
+    yildiz = 3
+elif oran >= 70:
+    yildiz = 2
+else:
+    yildiz = 1
 ```
 
 **Oturum: cevap ve puanlama:**
@@ -121,7 +128,9 @@ yildiz = 3 if oran == 100 else 2 if oran >= 70 else 1
 ```python
 def cevapla(self, cevap: str) -> bool:
     if self.guncel().kontrol(cevap):
-        self.dogru += 1; self.kullanici.xp_ekle(DOGRU_XP); self.kazanilan += DOGRU_XP
+        self.dogru += 1
+        self.kullanici.xp_ekle(DOGRU_XP)
+        self.kazanilan += DOGRU_XP
         return True
     return False
 ```
@@ -131,11 +140,16 @@ def cevapla(self, cevap: str) -> bool:
 ```python
 except (OSError, ValueError, TypeError, KeyError, AttributeError) as hata:
     yedek = ILERLEME_DOSYASI.with_suffix(".bozuk.json")
-    ILERLEME_DOSYASI.replace(yedek)
+    try:
+        ILERLEME_DOSYASI.replace(yedek)
+        yedek_bilgisi = f"Yedek: {yedek.name}"
+    except OSError:
+        yedek_bilgisi = "Dosya yedeklenemedi."
+    print(f"Uyarı: İlerleme okunamadı ({hata}). {yedek_bilgisi}")
     return Kullanici()
 ```
 
-**Vurgu:** Kod 486 satır; 500 satırlık öz sınırın altında.
+**Vurgu:** Kod 952 satır; yönergenin 1000 satır sınırının altında ve PEP 8 denetimi sıfır uyarı.
 
 ## Slayt 10 — Canlı Demo (3 dk)
 
@@ -157,7 +171,7 @@ Demo sırası:
 - Öğrenci, alanına özel 36 terimi kısa oturumlarla tekrar edebiliyor.
 - Beyaz temalı masaüstü arayüzü sayesinde uygulama gerçek bir program gibi görünüp kullanılıyor.
 - İlerleme kalıcı; rapor dosyasıyla öğretmene kanıt sunulabiliyor.
-- **Zorluklar:** Konsoldan Tkinter’a geçiş, ekranları 500 satır hedefinin altında tutmak, cevap normalizasyonu, bozuk JSON.
+- **Zorluklar:** Konsoldan Tkinter’a geçiş, okunabilir kodu 1000 satır sınırının altında tutmak, cevap normalizasyonu, bozuk JSON.
 - **Gelecek:** Telaffuz (TTS), yanlış cevap tekrarı, CSV dışa aktarma, öğretmen paneli, karanlık tema.
 - GitHub: `github.com/Hkmtakmn/techlingo`
 
@@ -168,7 +182,7 @@ Demo sırası:
 ## Olası Sorular ve Kısa Cevaplar
 
 **1. Neden Tkinter, neden konsol veya web değil?**
-Öğretmenin geri bildirimiyle konsol arayüzü bırakıldı. Tkinter Python’ın standart kütüphanesinde gelir; harici kütüphane, tarayıcı veya sunucu gerektirmez, her Windows bilgisayarda çift tıkla açılır ve 500 satır hedefinin altında kalır.
+Öğretmenin geri bildirimiyle konsol arayüzü bırakıldı. Tkinter Python’ın standart kütüphanesinde gelir; harici kütüphane, tarayıcı veya sunucu gerektirmez, her Windows bilgisayarda çift tıkla açılır ve 1000 satır sınırının altında kalır.
 
 **2. Veriyi neden JSON’da tuttunuz?**
 Ders içeriği kod değildir; JSON sayesinde yeni ders eklemek kodu değiştirmeden mümkündür. Yönergeye göre veri dosyaları satır sınırına dahil değildir.
@@ -191,8 +205,8 @@ Dosya okuma/yazma `try/except` ile sarılıdır; boş cevap `cevapla()` içinde 
 **8. Sınıf kullanımı nerede?**
 `modeller.py` içinde dört `dataclass` var. `motor.py`’de `Oturum`, `arayuz.py`’de `tk.Tk`’dan türeyen `Uygulama` sınıfı vardır. `Kullanici` sınıfı XP, seviye, seri ve ders tamamlama iş kurallarını taşır.
 
-**9. Kod neden 486 satır?**
-Ekranlar `_hazirla()`, `_yazi()`, `_buton()`, `_girdi()` yardımcılarıyla ortaklaştırıldı, veri JSON’a taşındı, iş mantığı ayrı modüllerde tutuldu. Yönergenin 1000 satır sınırının ve kendi hedefim olan 500 satırın altında.
+**9. Kod neden 952 satır?**
+Kaynak kod 7 dosyada yorum ve boş satırlarla birlikte 952 satırdır; veri JSON’da tutuldu, iş mantığı ayrı modüllere ayrıldı, ekranlarda ortak çerçeve, yıldız ve profil kodları `_cerceve()`, `_yildizlar()` gibi yardımcılarla tekrar etmeden yazıldı. Kod PEP 8’e uygundur ve yönergenin 1000 satır sınırının altındadır.
 
 **10. Yapay zekâ kullandınız mı?**
 Evet, taslak, arayüz dönüşümü ve düzenleme için OpenCode (DeepSeek V4.1 Flash) kullanıldı; raporda belirtildi. Kodun her modülünü ve fonksiyonunu açıklayabilirim.
