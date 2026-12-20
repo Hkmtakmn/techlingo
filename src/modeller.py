@@ -2,16 +2,20 @@
 from dataclasses import dataclass, field, fields
 from datetime import date
 
+
 @dataclass
 class Kelime:
     """İngilizce terimi, Türkçe karşılığını ve örnek cümlesini tutar."""
+
     en: str
     tr: str
     ornek: str = ""
 
+
 @dataclass
 class Soru:
     """Bir soruyu, seçeneklerini ve cevap kontrolünü temsil eder."""
+
     tip: str
     metin: str
     cevap: str
@@ -20,21 +24,27 @@ class Soru:
     ipucu: str = ""
 
     def kontrol(self, girdi: str) -> bool:
-        """Cevabı büyük/küçük harf ve fazla boşluk farkı olmadan karşılaştırır."""
-        return " ".join(girdi.lower().split()) == " ".join(self.cevap.lower().split())
+        """Cevabı harf büyüklüğü ve boşluk farkı olmadan karşılaştırır."""
+        duzenli_girdi = " ".join(girdi.lower().split())
+        duzenli_cevap = " ".join(self.cevap.lower().split())
+        return duzenli_girdi == duzenli_cevap
+
 
 @dataclass
 class Ders:
     """Bir üniteyi kelimeleri ve sorularıyla birlikte tutar."""
+
     id: str
     ad: str
     aciklama: str
     kelimeler: list[Kelime]
     sorular: list[Soru]
 
+
 @dataclass
 class Kullanici:
     """Öğrencinin ilerlemesini ve oyunlaştırma verilerini tutar."""
+
     ad: str = "Öğrenci"
     xp: int = 0
     seri: int = 0
@@ -56,7 +66,11 @@ class Kullanici:
         """Günlük çalışma serisini son çalışma tarihine göre günceller."""
         bugun = date.today()
         try:
-            fark = (bugun - date.fromisoformat(self.son_tarih)).days if self.son_tarih else 1
+            if self.son_tarih:
+                once = date.fromisoformat(self.son_tarih)
+                fark = (bugun - once).days
+            else:
+                fark = 1
         except ValueError:
             fark = 99
         if fark == 1 and self.son_tarih:
@@ -66,13 +80,21 @@ class Kullanici:
         self.son_tarih = bugun.isoformat()
 
     def ders_tamamla(self, ders: Ders, dogru: int, toplam: int) -> dict:
-        """Sonucu kaydeder, dersin kelimelerini öğrenildi yapar ve seriyi günceller."""
+        """Sonucu kaydeder, kelimeleri öğretir ve günlük seriyi günceller."""
         oran = round(100 * dogru / toplam) if toplam else 0
-        yildiz = 3 if oran == 100 else 2 if oran >= 70 else 1
+        if oran == 100:
+            yildiz = 3
+        elif oran >= 70:
+            yildiz = 2
+        else:
+            yildiz = 1
         eski = self.tamamlanan.get(ders.id, {})
-        self.tamamlanan[ders.id] = {"yildiz": max(yildiz, int(eski.get("yildiz", 0))), "oran": max(oran, int(eski.get("oran", 0))),
-                                    "deneme": int(eski.get("deneme", 0)) + 1}
-        self.ogrenilen.update(k.en for k in ders.kelimeler)
+        self.tamamlanan[ders.id] = {
+            "yildiz": max(yildiz, int(eski.get("yildiz", 0))),
+            "oran": max(oran, int(eski.get("oran", 0))),
+            "deneme": int(eski.get("deneme", 0)) + 1,
+        }
+        self.ogrenilen.update(kelime.en for kelime in ders.kelimeler)
         self.dogru += dogru
         self.toplam += toplam
         self.seri_guncelle()
@@ -82,8 +104,12 @@ class Kullanici:
     def sozlukten(cls, veri: dict) -> "Kullanici":
         """JSON sözlüğünden güvenli bir kullanıcı üretir."""
         alanlar = {alan.name for alan in fields(cls)}
-        veri = {k: v for k, v in veri.items() if k in alanlar}
-        veri["ogrenilen"] = set(veri.get("ogrenilen", []))
-        for sonuc in veri.get("tamamlanan", {}).values():
-            for alan in ("yildiz", "oran", "deneme"): sonuc[alan] = int(sonuc.get(alan, 0))
-        return cls(**veri)
+        temiz = {anahtar: deger for anahtar, deger in veri.items()
+                 if anahtar in alanlar}
+        for alan in ("xp", "seri", "dogru", "toplam"):
+            temiz[alan] = int(temiz.get(alan, 0))
+        temiz["ogrenilen"] = set(temiz.get("ogrenilen", []))
+        for sonuc in temiz.get("tamamlanan", {}).values():
+            for alan in ("yildiz", "oran", "deneme"):
+                sonuc[alan] = int(sonuc.get(alan, 0))
+        return cls(**temiz)
